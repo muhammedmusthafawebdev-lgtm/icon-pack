@@ -151,7 +151,7 @@ async function openDetail(icon) {
 async function init() {
   const res = await fetch("icons.json");
   const data = await res.json();
-  icons = data.icons;
+  icons = data.icons.map((i) => ({ ...i, svg: `icons/${i.category}/${i.name}.svg` }));
   const categories = [...new Set(icons.map((i) => i.category))].sort();
   chipsEl.innerHTML = ["all", ...categories].map((c) =>
     `<button class="chip${c === "all" ? " active" : ""}" type="button" data-cat="${c}">${c === "all" ? "All" : titleCase(c)}</button>`).join("");
