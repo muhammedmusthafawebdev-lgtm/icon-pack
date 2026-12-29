@@ -8,7 +8,7 @@ Every icon must follow the library design system:
 
 - 24×24 grid, `viewBox="0 0 24 24"`
 - 2px stroke, rounded line caps and joins
-- Pure black `#000000`, transparent background, `fill="none"`
+- `stroke="currentColor"`, transparent background, `fill="none"`
 - Minimalist outline style, clean geometric construction
 - No gradients, shadows, 3D effects, colours or text inside icons
 - Recognisable at 16px; balanced negative space; centred composition
@@ -17,8 +17,9 @@ Every icon must follow the library design system:
 
 1. Place the SVG in the matching category folder under `icons/`.
 2. Use a unique kebab-case filename (unique across the whole library).
-3. Add the icon to `icons.json` and `docs/INDEX.md`.
-4. Keep each category at a round count and update `docs/REPORT.md`.
+3. Add the icon to `icons.json` (with tags) and `docs/INDEX.md`.
+4. Run `npm run validate` and make sure it passes.
+5. Keep each category at a round count and update `docs/REPORT.md`.
 
 ## Pull requests
 

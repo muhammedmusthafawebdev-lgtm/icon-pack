@@ -8,11 +8,13 @@
 ![Grid](https://img.shields.io/badge/grid-24%C3%9724-black)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
-A consistent, professional icon library built on one design system: pure black
-outline icons on a 24×24 grid with a 2px stroke, rounded caps and joins, and
-clean geometric construction. No gradients, no shadows, no colours, no noise —
-every icon is instantly recognisable at small sizes and belongs to the same
-visual family.
+A consistent, professional icon library built on one design system: outline
+icons on a 24×24 grid with a 2px stroke, rounded caps and joins, and clean
+geometric construction. No gradients, no shadows, no noise — every icon is
+instantly recognisable at small sizes and belongs to the same visual family.
+
+**[🔍 Search the live gallery](https://muhammedmusthafawebdev-lgtm.github.io/icon-pack/)** —
+preview every icon, copy SVG or JSX, and download individual icons or ZIP bundles.
 
 ![Development icons](assets/preview/development.svg)
 
@@ -21,7 +23,10 @@ visual family.
 ## Highlights
 
 - **1,000 unique icons** across **20 categories** (50 per category)
-- **SVG masters** — transparent background, infinitely scalable, themeable with CSS
+- **Searchable gallery** — live previews, category/tag filters, copy SVG & JSX, ZIP downloads
+- **SVG masters** — transparent background, infinitely scalable, `currentColor` theming
+- **npm-ready package** — metadata API, TypeScript types, generated React components
+- **Tags on every icon** — search by synonym (`security`, `find`, `payment`…) in `icons.json`
 - **One design system** — 24×24 grid, 2px stroke, round caps/joins, black `#000000`
 - **Globally unique filenames** in kebab-case, organised by category
 - **Machine-readable index** — [`icons.json`](icons.json) lists every icon with its path
@@ -65,7 +70,38 @@ visual family.
 | Style | Minimalist outline, geometric construction |
 | Effects | None — no gradients, shadows or 3D |
 
+## Installation
+
+```bash
+npm install icon-pack
+```
+
+Or use the icons directly from this repository / the
+[gallery](https://muhammedmusthafawebdev-lgtm.github.io/icon-pack/) — no build step required.
+
 ## Usage
+
+### React / Next.js
+
+```jsx
+import { SearchIcon, ShieldCheckIcon } from "icon-pack/react";
+
+export default function Page() {
+  return <SearchIcon width={24} height={24} className="text-black" />;
+}
+```
+
+Components accept any SVG props (`width`, `height`, `className`, `strokeWidth`, …)
+and inherit colour from CSS `color`.
+
+### Metadata API
+
+```js
+import { icons, categories, getIcon, searchIcons } from "icon-pack";
+
+searchIcons("security");   // → every security-related icon with tags
+getIcon("search");         // → { name, category, svg, tags }
+```
 
 ### HTML
 
@@ -77,8 +113,11 @@ visual family.
 
 Paste the SVG markup directly into your HTML and control it with CSS:
 
+Icons use `stroke="currentColor"`, so they follow your CSS `color` automatically:
+
 ```css
-.icon { width: 24px; height: 24px; stroke: currentColor; }
+.icon { width: 24px; height: 24px; color: #1d1d1f; }
+.icon:hover { color: #6e6e73; }
 ```
 
 ```html
@@ -109,11 +148,15 @@ icon-pack/
 │   ├── navigation/         50 icons
 │   ├── development/        50 icons
 │   └── …                   20 categories in total
-├── assets/preview/         vector preview sheet for every category
+├── index.html              searchable gallery (GitHub Pages)
+├── assets/                 gallery CSS/JS + vector preview sheets
+├── src/                    metadata API + TypeScript types
+├── scripts/                validation + React component generator
 ├── docs/
 │   ├── INDEX.md            all 1,000 icon names by category
-│   └── REPORT.md           category completion & quality report
-├── icons.json              machine-readable icon index
+│   ├── REPORT.md           category completion & quality report
+│   └── LAUNCH.md           ethical launch & growth strategy
+├── icons.json              machine-readable index with tags
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── LICENSE
@@ -123,8 +166,16 @@ icon-pack/
 
 Every release is verified before publishing: exact icon count per category,
 no duplicate filenames, no duplicate artwork, valid SVG structure, and a
-consistent `viewBox="0 0 24 24"` across the whole library. See
-[`docs/REPORT.md`](docs/REPORT.md) for the full report.
+consistent `viewBox="0 0 24 24"` across the whole library. Run it yourself:
+
+```bash
+npm run validate
+# ✓ 1000 icons · 20 categories × 50 · no duplicates · all SVG valid
+```
+
+See [`docs/REPORT.md`](docs/REPORT.md) for the full report. Note: a small set of
+badge icons use a white knockout disc behind the badge, designed for light
+backgrounds.
 
 Social-media and programming-language icons are original symbolic designs,
 not brand logos. Where a concept appears in more than one category, it is

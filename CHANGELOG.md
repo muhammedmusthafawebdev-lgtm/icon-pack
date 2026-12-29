@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.0] — 2026-12-29
+
+### Added
+
+- Searchable gallery (`index.html`): live previews, category/tag filters,
+  copy SVG & JSX, individual SVG/PNG downloads, filtered and full ZIP downloads,
+  preview-size control and dark mode. Zero dependencies.
+- Tags/synonyms for all 1,000 icons in `icons.json`.
+- npm package support: metadata API (`src/index.js`), TypeScript types,
+  React component generator (`npm run build:react` → 1,000 components).
+- Validation script (`npm run validate`) and issue templates.
+- Ethical launch strategy (`docs/LAUNCH.md`).
+
+### Changed
+
+- Icons now use `stroke="currentColor"` for CSS theming (default rendering
+  remains black) and long decimal coordinates were rounded for cleaner code.
+
 ## [1.0.0] — 2026-12-29
 
 ### Added

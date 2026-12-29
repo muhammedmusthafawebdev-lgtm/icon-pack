@@ -1,0 +1,15 @@
+name: Bug report
+description: Report a broken icon, gallery or package problem
+labels: ["bug"]
+body:
+  - type: input
+    id: icon
+    attributes: { label: Icon / file, placeholder: e.g. icons/cybersecurity/shield.svg }
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: What is wrong?, description: Rendering, alignment, stroke, naming, broken link… }
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes: { label: Environment, placeholder: Browser / framework / version }

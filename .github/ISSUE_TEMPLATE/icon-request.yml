@@ -1,0 +1,17 @@
+name: Icon request
+description: Request a new icon or category
+labels: ["icon request"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Icon name, placeholder: e.g. fingerprint-lock }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [General UI, Navigation, Actions, Communication, Social Media, Development, Programming Languages, Databases, Cloud & Hosting, Cybersecurity, Artificial Intelligence, Devices & Hardware, Files & Documents, Business & Finance, E-commerce, Analytics & Charts, Media & Entertainment, Maps & Location, Settings & System, Productivity & Workflow, New category]
+  - type: textarea
+    id: use-case
+    attributes: { label: Use case, description: Where will you use this icon? }
+    validations: { required: true }
