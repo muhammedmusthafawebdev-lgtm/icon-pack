@@ -24,4 +24,4 @@ Every icon must follow the library design system:
 
 - One logical change per pull request.
 - Describe what was added or changed and why.
-- Make sure the validation workflow passes.
+- Verify counts and SVG validity before submitting (see `docs/REPORT.md`).
