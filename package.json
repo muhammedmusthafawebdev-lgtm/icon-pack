@@ -1,29 +1,63 @@
 {
   "name": "icon-pack",
-  "version": "1.0.0",
-  "description": "1,000 minimalist outline icons for developers and UI/UX designers \u2014 20 categories, SVG, 24x24 grid, 2px stroke.",
+  "version": "1.1.0",
+  "description": "1,000 minimalist outline icons for developers and UI/UX designers \u2014 20 categories, SVG, 24x24 grid, 2px stroke, searchable gallery, React components.",
   "author": "Muhammed Musthafa",
   "license": "MIT",
+  "homepage": "https://muhammedmusthafawebdev-lgtm.github.io/icon-pack/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammedmusthafawebdev-lgtm/icon-pack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/muhammedmusthafawebdev-lgtm/icon-pack/issues"
+  },
   "keywords": [
     "icons",
     "svg",
     "icon-pack",
     "ui",
     "ux",
+    "react",
+    "nextjs",
     "developer",
     "design-system",
-    "outline-icons"
+    "outline-icons",
+    "lucide-alternative"
   ],
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./icons.json": "./icons.json",
+    "./react": "./react/index.jsx",
+    "./icons/*": "./icons/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "icons",
-    "assets",
+    "assets/preview",
     "docs",
+    "src",
+    "react",
     "icons.json",
+    "index.html",
+    "assets/gallery.css",
+    "assets/gallery.js",
     "README.md",
     "LICENSE"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/muhammedmusthafawebdev-lgtm/icon-pack.git"
+  "sideEffects": false,
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build:react": "node scripts/build-react.mjs",
+    "prepublishOnly": "npm run validate && npm run build:react"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon Pack — 1,000 minimalist outline icons</title>
+<meta name="description" content="1,000 minimalist outline SVG icons in 20 categories. 24×24 grid, 2px stroke, MIT licensed. Search, preview, copy SVG or JSX, and download.">
+<link rel="icon" href="icons/general-ui/search.svg">
+<link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./">
+    <img src="icons/development/code-editor.svg" alt="" width="26" height="26">
+    <span>Icon Pack</span>
+  </a>
+  <nav>
+    <a href="https://github.com/muhammedmusthafawebdev-lgtm/icon-pack" target="_blank" rel="noopener">GitHub</a>
+    <a href="docs/INDEX.md">Index</a>
+    <button id="themeToggle" class="ghost" type="button" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>1,000 icons.<br>One design system.</h1>
+    <p>Minimalist outline SVG icons for developers and UI/UX designers.
+       24×24 grid · 2px stroke · rounded caps · MIT licensed.</p>
+    <div class="searchbar">
+      <img src="icons/general-ui/search.svg" alt="" width="20" height="20">
+      <input id="search" type="search" placeholder="Search 1,000 icons — try “security”, “chart”, “arrow”…" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <div class="hero-actions">
+      <button id="downloadAll" class="primary" type="button">Download all 1,000 (ZIP)</button>
+      <button id="downloadFiltered" class="ghost" type="button">Download filtered (ZIP)</button>
+      <label class="size-control">Preview
+        <input id="sizeRange" type="range" min="20" max="56" value="32">
+        <span id="sizeLabel">32px</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Categories">
+    <div id="chips" class="chips"></div>
+    <p id="resultCount" class="count" role="status"></p>
+  </section>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No icons match. Try a different search or category.</p>
+</main>
+
+<footer>
+  <p>Created by <strong>Muhammed Musthafa</strong> — Junior Full Stack Developer &amp; UI/UX Designer ·
+     <a href="LICENSE">MIT License</a> ·
+     <a href="https://github.com/muhammedmusthafawebdev-lgtm/icon-pack" target="_blank" rel="noopener">Star on GitHub</a></p>
+</footer>
+
+<dialog id="detail">
+  <button id="detailClose" class="ghost close" type="button" aria-label="Close">✕</button>
+  <div id="detailPreview" class="detail-preview"></div>
+  <h2 id="detailName"></h2>
+  <p id="detailMeta" class="count"></p>
+  <div class="detail-actions">
+    <button id="copySvg" class="primary" type="button">Copy SVG</button>
+    <button id="copyJsx" class="ghost" type="button">Copy JSX</button>
+    <button id="downloadSvg" class="ghost" type="button">Download SVG</button>
+    <button id="downloadPng" class="ghost" type="button">Download PNG</button>
+  </div>
+  <pre id="detailCode" class="code"></pre>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="assets/gallery.js"></script>
+</body>
+</html>
