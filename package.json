@@ -1,0 +1,29 @@
+{
+  "name": "icon-pack",
+  "version": "1.0.0",
+  "description": "1,000 minimalist outline icons for developers and UI/UX designers \u2014 20 categories, SVG, 24x24 grid, 2px stroke.",
+  "author": "Muhammed Musthafa",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "svg",
+    "icon-pack",
+    "ui",
+    "ux",
+    "developer",
+    "design-system",
+    "outline-icons"
+  ],
+  "files": [
+    "icons",
+    "assets",
+    "docs",
+    "icons.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhammedmusthafawebdev-lgtm/icon-pack.git"
+  }
+}
